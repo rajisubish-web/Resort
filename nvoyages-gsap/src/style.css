@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@theme { --font-serif:'Cormorant Garamond',serif; --font-sans:Inter,sans-serif; --color-ink:#151513; --color-sand:#e9e2d5; --color-paper:#f8f6f2; --color-stone:#77736b; }
+html{scroll-behavior:smooth}
+body{@apply bg-paper text-ink font-sans font-light}
+h1,h2,h3{@apply font-serif leading-[1.05]}
+input,select,textarea{@apply w-full border-b border-current/30 bg-transparent py-3 outline-none focus:border-current}
+.wrap{@apply mx-auto w-[90%] max-w-6xl}
+.label{@apply text-[11px] font-semibold uppercase tracking-[.25em] text-stone}
+.btn{@apply inline-flex items-center gap-2 border border-current px-6 py-3 text-xs uppercase tracking-widest transition-colors hover:bg-sand hover:text-ink}
+.marquee{animation:run 28s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee{animation:none}html{scroll-behavior:auto}}
+.thin::-webkit-scrollbar{height:3px}
+.thin::-webkit-scrollbar-track{background:#15151310}
+.thin::-webkit-scrollbar-thumb{background:#15151330;border-radius:3px}
+.thin::-webkit-scrollbar-button{display:none}
+@supports not selector(::-webkit-scrollbar){.thin{scrollbar-width:thin;scrollbar-color:#15151330 transparent}}
+.wrap.py-24{padding-block:3rem}
